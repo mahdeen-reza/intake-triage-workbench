@@ -1,4 +1,4 @@
-FROM node:26.14.0-bookworm-slim AS build
+FROM node:26.15.0-bookworm-slim AS build
 
 # Some platforms inject NODE_ENV as a build arg; force devDependencies (TypeScript, Vite) to install.
 ENV NODE_ENV=development
@@ -23,7 +23,7 @@ RUN npx prisma generate
 RUN NODE_ENV=production npm run build
 RUN npm prune --omit=dev
 
-FROM node:26.14.0-bookworm-slim
+FROM node:26.15.0-bookworm-slim
 
 WORKDIR /app
 
