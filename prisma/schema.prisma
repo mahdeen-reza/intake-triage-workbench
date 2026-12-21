@@ -1,0 +1,477 @@
+// Schema changes go through committed migrations only (CLAUDE.md).
+generator client {
+  provider        = "prisma-client-js"
+  binaryTargets   = ["native", "linux-arm64-openssl-3.0.x", "debian-openssl-3.0.x"]
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm]
+}
+
+enum Role {
+  employee
+  pm
+  admin
+}
+
+/// Everyone who has signed in (or was pre-assigned a role by an admin).
+/// Identity comes from the platform SSO header X-Auth-Request-Email.
+model User {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email      String    @unique
+  externalId String?   @map("external_id")
+  name       String?
+  department String?
+  role       Role      @default(employee)
+  isActive   Boolean   @default(true) @map("is_active")
+  lastSeenAt DateTime? @map("last_seen_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  auditEntries      AuditLog[]
+  requests          Request[]         @relation("Requester")
+  assignedRequests  Request[]         @relation("AssignedPm")
+  publishedRequests Request[]         @relation("PublishedBy")
+  reviewedRequests  Request[]         @relation("LegacyReviewedBy")
+  votes             Vote[]
+  statusEvents      StatusEvent[]
+  fieldChanges      FieldChange[]
+  comments          Comment[]
+  relationDecisions RequestRelation[] @relation("RelationDecidedBy")
+
+  @@map("users")
+}
+
+/// Role changes, admin actions and vote removals (CLAUDE.md).
+model AuditLog {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId   String?  @map("actor_id") @db.Uuid
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  diff      Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([action, createdAt])
+  @@map("audit_log")
+}
+
+// ---------------------------------------------------------------------------
+// Phase 2: Portal Intake Standard v2 (docs/DATA_STANDARD.md, BUILD_SPEC "Data model").
+// Submitter answers, PM decisions, votes and AI output live in separate places so neither an AI
+// re-run nor a PM edit can overwrite what the submitter wrote.
+// ---------------------------------------------------------------------------
+
+enum RequestType {
+  new
+  scope_change
+  reprioritization
+}
+
+enum TimingKind {
+  none
+  unknown
+  quarter
+  date
+}
+
+enum RequestStatus {
+  draft
+  submitted
+  in_triage
+  needs_info
+  approved
+  planned
+  in_progress
+  delivered
+  rejected
+  cancelled
+  duplicate
+  archived
+}
+
+enum RequestSource {
+  portal
+  legacy
+}
+
+enum RelationMethod {
+  search
+  ai
+  ticket_link
+  legacy
+}
+
+enum RelationStatus {
+  suggested
+  confirmed_duplicate
+  confirmed_related
+  dismissed
+}
+
+enum CommentVisibility {
+  internal
+  requester
+}
+
+enum InsightKind {
+  summary
+  gaps
+  related
+  function
+}
+
+/// Admin-managed lists (business_unit, region, function, system, tmo, team, reject_reason, ...).
+/// Deactivate instead of delete: old requests keep their values, new forms drop them.
+model PicklistItem {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  list        String
+  label       String
+  description String?
+  metadata    Json     @default("{}")
+  sort        Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  requestsAsFunction          Request[]        @relation("SubmittedFunction")
+  requestsAsDepartment        Request[]        @relation("RequestDepartment")
+  requestsAsConfirmedFunction Request[]        @relation("ConfirmedFunction")
+  detailsAsTmo                RequestDetails[] @relation("DetailTmo")
+  detailsAsShowstopper        RequestDetails[] @relation("DetailShowstopper")
+
+  @@unique([list, label])
+  @@index([list, isActive, sort])
+  @@map("picklist_items")
+}
+
+/// Quarters for the Timing dropdown and the planning-cutoff banner.
+model PlanningCycle {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label        String   @unique
+  cutoffDate   DateTime @map("cutoff_date") @db.Date
+  quarterStart DateTime @map("quarter_start") @db.Date
+  quarterEnd   DateTime @map("quarter_end") @db.Date
+  isOpen       Boolean  @default(true) @map("is_open")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  targetedBy Request[] @relation("TargetCycle")
+  plannedIn  Request[] @relation("PlannedCycle")
+
+  @@map("planning_cycles")
+}
+
+/// One row per request: core answers (submitter) + PM-owned fields. Soft-deleted only.
+model Request {
+  id      String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Stable human ID (IS-REQ-0001), assigned by the database, never changes.
+  refCode String @unique @default(dbgenerated("next_request_ref()")) @map("ref_code")
+
+  // Core answers (Standard v2 §1). Nullable only because legacy rows can lack them (DECISIONS D6, D10).
+  title               String?
+  /// Null only while status = draft (CHECK requests_submitted_has_type_timing).
+  type                RequestType?
+  existingWorkRef     String?      @map("existing_work_ref")
+  existingWorkUnknown Boolean      @default(false) @map("existing_work_unknown")
+  businessUnitIds     String[]     @default([]) @map("business_unit_ids") @db.Uuid
+  regionIds           String[]     @default([]) @map("region_ids") @db.Uuid
+  /// The submitter's department as they gave it on this request (optional; picklist "department").
+  departmentId        String?      @map("department_id") @db.Uuid
+  problem             String?
+  desiredOutcome      String?      @map("desired_outcome")
+  expectedBenefit     String?      @map("expected_benefit")
+  /// Subset of problem, desired_outcome, expected_benefit.
+  privateFields       String[]     @default([]) @map("private_fields")
+  /// null = "Not sure".
+  functionId          String?      @map("function_id") @db.Uuid
+  /// Null only while status = draft.
+  timingKind          TimingKind?  @map("timing_kind")
+  targetCycleId       String?      @map("target_cycle_id") @db.Uuid
+  targetDate          DateTime?    @map("target_date") @db.Date
+  timingReason        String?      @map("timing_reason")
+  requesterId         String       @map("requester_id") @db.Uuid
+  submittedAt         DateTime?    @map("submitted_at") @db.Timestamptz(3)
+
+  // PM-owned (Standard v2 §3).
+  status              RequestStatus @default(draft)
+  confirmedFunctionId String?       @map("confirmed_function_id") @db.Uuid
+  assignedPmId        String?       @map("assigned_pm_id") @db.Uuid
+  publicSummary       String?       @map("public_summary")
+  isPublished         Boolean       @default(false) @map("is_published")
+  publishedAt         DateTime?     @map("published_at") @db.Timestamptz(3)
+  publishedById       String?       @map("published_by") @db.Uuid
+  plannedCycleId      String?       @map("planned_cycle_id") @db.Uuid
+  ticketKeys            String[]      @default([]) @map("ticket_keys")
+  decisionReason      String?       @map("decision_reason")
+  /// Short reason employees may see on rejected/cancelled board cards.
+  publicReason        String?       @map("public_reason")
+  /// The day a delivered request shipped.
+  releasedOn          DateTime?     @map("released_on") @db.Date
+  duplicateOfId       String?       @map("duplicate_of_id") @db.Uuid
+  legacyReviewedAt    DateTime?     @map("legacy_reviewed_at") @db.Timestamptz(3)
+  legacyReviewedById  String?       @map("legacy_reviewed_by") @db.Uuid
+
+  /// Cached count of rows in votes.
+  voteCount     Int           @default(0) @map("vote_count")
+  source        RequestSource @default(portal)
+  legacyId      String?       @unique @map("legacy_id")
+  /// Full legacy sheet row, shown in the Original answers tab.
+  legacyPayload Json?         @map("legacy_payload")
+  schemaVersion Int           @default(2) @map("schema_version")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt     DateTime?     @map("deleted_at") @db.Timestamptz(3)
+
+  /// Full-text search (PMs): title + all three answers + public summary. Generated in SQL.
+  searchTsv       Unsupported("tsvector")? @default(dbgenerated()) @map("search_tsv")
+  /// Full-text search (Employees): title + public summary + answers NOT marked private. Generated in SQL.
+  publicSearchTsv Unsupported("tsvector")? @default(dbgenerated()) @map("public_search_tsv")
+
+  function          PicklistItem?  @relation("SubmittedFunction", fields: [functionId], references: [id])
+  department        PicklistItem?  @relation("RequestDepartment", fields: [departmentId], references: [id])
+  confirmedFunction PicklistItem?  @relation("ConfirmedFunction", fields: [confirmedFunctionId], references: [id])
+  targetCycle       PlanningCycle? @relation("TargetCycle", fields: [targetCycleId], references: [id])
+  plannedCycle      PlanningCycle? @relation("PlannedCycle", fields: [plannedCycleId], references: [id])
+  requester         User           @relation("Requester", fields: [requesterId], references: [id])
+  assignedPm        User?          @relation("AssignedPm", fields: [assignedPmId], references: [id])
+  publishedBy       User?          @relation("PublishedBy", fields: [publishedById], references: [id])
+  legacyReviewedBy  User?          @relation("LegacyReviewedBy", fields: [legacyReviewedById], references: [id])
+  duplicateOf       Request?       @relation("DuplicateOf", fields: [duplicateOfId], references: [id])
+  duplicates        Request[]      @relation("DuplicateOf")
+
+  details      RequestDetails?
+  original     RequestOriginal?
+  teams        RequestTeam[]
+  metrics      RequestMetric[]
+  impacts      RequestImpact[]
+  votes        Vote[]
+  insights     AiInsight[]
+  relations    RequestRelation[] @relation("RelationFrom")
+  relatedTo    RequestRelation[] @relation("RelationTo")
+  statusEvents StatusEvent[]
+  fieldChanges FieldChange[]
+  comments     Comment[]
+
+  @@index([status, createdAt])
+  @@index([isPublished, status])
+  @@index([requesterId])
+  @@index([assignedPmId])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "requests_title_trgm_idx")
+  @@index([searchTsv], type: Gin, map: "requests_search_tsv_idx")
+  @@index([publicSearchTsv], type: Gin, map: "requests_public_search_tsv_idx")
+  @@map("requests")
+}
+
+/// Optional detail section (PM-only by default, never on the idea board).
+model RequestDetails {
+  id                       String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId                String   @unique @map("request_id") @db.Uuid
+  currentState             String?  @map("current_state")
+  inScope                  String?  @map("in_scope")
+  outOfScope               String?  @map("out_of_scope")
+  riskIfNotDone            String?  @map("risk_if_not_done")
+  implRisks                String?  @map("impl_risks")
+  systemIds                String[] @default([]) @map("system_ids") @db.Uuid
+  tmoItemId                String?  @map("tmo_item_id") @db.Uuid
+  tmoOther                 String?  @map("tmo_other")
+  sponsorEmail             String?  @map("sponsor_email")
+  workstreamLeadEmail      String?  @map("workstream_lead_email")
+  showstopperCategoryId    String?  @map("showstopper_category_id") @db.Uuid
+  showstopperJustification String?  @map("showstopper_justification")
+  createdAt                DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  request             Request       @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  tmoItem             PicklistItem? @relation("DetailTmo", fields: [tmoItemId], references: [id])
+  showstopperCategory PicklistItem? @relation("DetailShowstopper", fields: [showstopperCategoryId], references: [id])
+
+  @@map("request_details")
+}
+
+/// Immutable snapshot of the answers as submitted. PM edits go to field_changes.
+model RequestOriginal {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId   String   @unique @map("request_id") @db.Uuid
+  answers     Json
+  submittedAt DateTime @map("submitted_at") @db.Timestamptz(3)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@map("request_original")
+}
+
+model RequestTeam {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId String  @map("request_id") @db.Uuid
+  team      String
+  role      String
+  informed  Boolean @default(false)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@map("request_teams")
+}
+
+model RequestMetric {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId  String    @map("request_id") @db.Uuid
+  metric     String
+  baseline   String?
+  target     String?
+  targetDate DateTime? @map("target_date") @db.Date
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@map("request_metrics")
+}
+
+model RequestImpact {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId  String   @map("request_id") @db.Uuid
+  /// Null only on drafts (a half-filled row); submit requires a value.
+  value      Decimal? @db.Decimal(14, 2)
+  unit       String
+  period     String?
+  assumption String?
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@map("request_impacts")
+}
+
+/// One active vote per user per request; removing a vote deletes the row (and is audited).
+model Vote {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId String   @map("request_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@unique([requestId, userId])
+  @@index([userId])
+  @@map("votes")
+}
+
+/// Latest AI output per request and kind. Never copied into human fields without a PM action.
+model AiInsight {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId     String      @map("request_id") @db.Uuid
+  kind          InsightKind
+  payload       Json
+  model         String
+  promptVersion String      @map("prompt_version")
+  inputHash     String      @map("input_hash")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@unique([requestId, kind])
+  @@map("ai_insights")
+}
+
+/// Related and duplicate candidates. PMs decide; AI and search only suggest.
+model RequestRelation {
+  id          String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId   String         @map("request_id") @db.Uuid
+  relatedId   String         @map("related_id") @db.Uuid
+  score       Float?
+  method      RelationMethod
+  reason      String?
+  status      RelationStatus @default(suggested)
+  decidedById String?        @map("decided_by") @db.Uuid
+  decidedAt   DateTime?      @map("decided_at") @db.Timestamptz(3)
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  request   Request @relation("RelationFrom", fields: [requestId], references: [id], onDelete: Cascade)
+  related   Request @relation("RelationTo", fields: [relatedId], references: [id], onDelete: Cascade)
+  decidedBy User?   @relation("RelationDecidedBy", fields: [decidedById], references: [id])
+
+  @@unique([requestId, relatedId])
+  @@index([relatedId])
+  @@index([status])
+  @@map("request_relations")
+}
+
+/// Every status change (time-in-status and time-to-decision analytics).
+model StatusEvent {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId  String         @map("request_id") @db.Uuid
+  fromStatus RequestStatus? @map("from_status")
+  toStatus   RequestStatus  @map("to_status")
+  actorId    String?        @map("actor_id") @db.Uuid
+  reason     String?
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  actor   User?   @relation(fields: [actorId], references: [id])
+
+  @@index([requestId, createdAt])
+  @@map("status_events")
+}
+
+/// Every PM edit to a submitter answer; the original stays in request_original.
+model FieldChange {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId String   @map("request_id") @db.Uuid
+  field     String
+  oldValue  Json?    @map("old_value")
+  newValue  Json?    @map("new_value")
+  actorId   String   @map("actor_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  actor   User    @relation(fields: [actorId], references: [id])
+
+  @@index([requestId, createdAt])
+  @@map("field_changes")
+}
+
+/// Needs-info threads (visibility requester) and PM notes (internal).
+model Comment {
+  id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  requestId  String            @map("request_id") @db.Uuid
+  authorId   String            @map("author_id") @db.Uuid
+  body       String
+  visibility CommentVisibility
+  createdAt  DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id])
+
+  @@index([requestId, createdAt])
+  @@map("comments")
+}
+
+/// Small admin-owned settings, one JSON value per key (for example "ai"). Environment variables stay the master switch.
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  updatedBy String?  @map("updated_by") @db.Uuid
+
+  @@map("app_settings")
+}
+
+/// Model calls made per UTC month ("2026-12"), for the monthly AI call budget.
+model AiUsage {
+  month     String   @id
+  calls     Int      @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("ai_usage")
+}

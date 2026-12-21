@@ -1,0 +1,155 @@
+{
+  "note": "Ten invented example requests for the AI fixture tests. No real people, teams or systems of record. Cases: thin, rich, private, timing unknown, existing work unknown, a duplicate pair, an unrelated one, a Not-sure Function, and a numbers trap.",
+  "requests": [
+    {
+      "id": "thin",
+      "case": "thin",
+      "privateFields": [],
+      "input": {
+        "title": "Fix it",
+        "type": "new",
+        "problem": "It is broken",
+        "desiredOutcome": null,
+        "expectedBenefit": null,
+        "timing": "Unknown",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "rich",
+      "case": "rich",
+      "privateFields": [],
+      "input": {
+        "title": "Automate weekly invoice matching for EMEA finance",
+        "type": "new",
+        "problem": "Finance matches about 200 supplier invoices by hand every week in spreadsheets, and a few mismatches reach payment each month.",
+        "desiredOutcome": "Invoices match automatically and only exceptions need review.",
+        "expectedBenefit": "Saves roughly 15 hours a week and cuts payment errors.",
+        "timing": "Target quarter: FY28 Q1",
+        "timingReason": "The audit window opens after that quarter.",
+        "existingWorkRef": "ISP-4412"
+      }
+    },
+    {
+      "id": "private",
+      "case": "private",
+      "privateFields": ["problem"],
+      "input": {
+        "title": "Retire the legacy approvals spreadsheet",
+        "type": "new",
+        "problem": "The director approves spend limits for three named vendors in a private spreadsheet.",
+        "desiredOutcome": "Approvals live in one tracked place.",
+        "expectedBenefit": "Auditors can trace every approval.",
+        "timing": "Target date: 2027-03-01",
+        "timingReason": "Audit starts in March.",
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "timing_unknown",
+      "case": "timing unknown",
+      "privateFields": [],
+      "input": {
+        "title": "Add a renewal reminder to the account page",
+        "type": "new",
+        "problem": "Account managers forget renewal dates until the contract has lapsed.",
+        "desiredOutcome": "A reminder appears 60 days before renewal.",
+        "expectedBenefit": "Fewer lapsed contracts.",
+        "timing": "Unknown",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "existing_work_unknown",
+      "case": "existing work unknown",
+      "privateFields": [],
+      "input": {
+        "title": "Change how discounts are approved",
+        "type": "scope_change",
+        "problem": "Discounts over the limit wait for two managers, and deals stall while they wait.",
+        "desiredOutcome": "One manager approves discounts up to a higher limit.",
+        "expectedBenefit": "Faster deal cycles.",
+        "timing": "Target quarter: FY28 Q2",
+        "timingReason": "Sales planning starts then.",
+        "existingWorkRef": "Unknown"
+      }
+    },
+    {
+      "id": "duplicate_a",
+      "case": "duplicate pair (a)",
+      "privateFields": [],
+      "input": {
+        "title": "Show the security flag in Zendesk tickets",
+        "type": "new",
+        "problem": "Agents cannot see the account security flag in Zendesk, only in Salesforce.",
+        "desiredOutcome": "The flag shows on the Zendesk ticket sidebar.",
+        "expectedBenefit": "Agents handle compromised accounts correctly.",
+        "timing": "No timing constraint",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "duplicate_b",
+      "case": "duplicate pair (b)",
+      "privateFields": [],
+      "input": {
+        "title": "Security flag missing from the Zendesk sidebar",
+        "type": "new",
+        "problem": "The security flag shows in Salesforce, but first contacts happen in Zendesk.",
+        "desiredOutcome": "Agents see the same flag where they work.",
+        "expectedBenefit": "Fewer mishandled merchant accounts.",
+        "timing": "Unknown",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "unrelated",
+      "case": "unrelated",
+      "privateFields": [],
+      "input": {
+        "title": "Rename the planning dashboard tabs",
+        "type": "new",
+        "problem": "Tab names confuse managers who are new to quarterly planning.",
+        "desiredOutcome": "Tab names use the words managers already use.",
+        "expectedBenefit": "Less time spent explaining the layout.",
+        "timing": "No timing constraint",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "not_sure_function",
+      "case": "Function is Not sure",
+      "privateFields": [],
+      "input": {
+        "title": "Show onboarding milestone status to the onboarding team",
+        "type": "new",
+        "problem": "Our onboarding teams cannot see which milestone each new merchant has reached.",
+        "desiredOutcome": "A single view of milestone progress for every merchant.",
+        "expectedBenefit": "Fewer status meetings.",
+        "timing": "No timing constraint",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    },
+    {
+      "id": "numbers_trap",
+      "case": "numbers trap",
+      "privateFields": [],
+      "input": {
+        "title": "Cap manual refunds",
+        "type": "new",
+        "problem": "About 30 refunds a month are issued by hand without a limit.",
+        "desiredOutcome": "Refunds above a limit need a second approver.",
+        "expectedBenefit": "Fewer refund errors.",
+        "timing": "Target quarter: FY28 Q2",
+        "timingReason": null,
+        "existingWorkRef": null
+      }
+    }
+  ]
+}

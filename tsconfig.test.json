@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": [
+    "tests/**/*.ts",
+    "vitest.config.mts",
+    "src/server.ts",
+    "src/app.ts",
+    "src/server/**/*.ts",
+    "src/lib/**/*.ts"
+  ]
+}

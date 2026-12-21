@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      NODE_ENV: ${NODE_ENV:-production}
+      ALLOWED_EMAIL_DOMAIN: ${ALLOWED_EMAIL_DOMAIN:-example.com}
+      BOOTSTRAP_ADMINS: ${BOOTSTRAP_ADMINS:-}
+      EXTRA_ADMINS: ${EXTRA_ADMINS:-}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_MONTHLY_CALL_BUDGET: ${AI_MONTHLY_CALL_BUDGET:-5000}
+      AI_SUGGESTIONS_PER_HOUR: ${AI_SUGGESTIONS_PER_HOUR:-10}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-}
+      ANTHROPIC_TIMEOUT_SECONDS: ${ANTHROPIC_TIMEOUT_SECONDS:-60}
+      AI_BACKFILL_LIMIT: ${AI_BACKFILL_LIMIT:-50}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "8000"
+    depends_on:
+      - db
+    security_opt:
+      - no-new-privileges:true
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  db_data:

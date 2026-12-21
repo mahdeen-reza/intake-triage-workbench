@@ -1,0 +1,32 @@
+# Local development overlay. Always run with both files:
+#   docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
+# App (Vite + API with hot reload): http://localhost:3100   Postgres: localhost:5433
+# Ports bind to 127.0.0.1 only: the dev identity switcher must never be reachable from the network.
+services:
+  app:
+    build:
+      target: build
+    command: sh -c "npm install --no-audit --no-fund && npx prisma migrate deploy && npm run dev"
+    environment:
+      NODE_ENV: development
+      DEV_USER_EMAIL: ${DEV_USER_EMAIL:-demo.admin@example.com}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      # Mock AI needs no credentials. Set DEV_AI_ENABLED=false in .env to see the app without AI.
+      AI_ENABLED: ${DEV_AI_ENABLED:-true}
+      AI_PROVIDER: ${DEV_AI_PROVIDER:-mock}
+    ports: !override
+      - "127.0.0.1:3100:5173"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+  db:
+    ports:
+      - "127.0.0.1:5433:5432"
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  node_modules:

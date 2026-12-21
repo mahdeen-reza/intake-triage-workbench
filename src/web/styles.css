@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* App palette. Accent is for primary actions and active states. */
+:root {
+  /* accent and base colours */
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-deep: #134e4a;
+  --ink-base: #1c1917;
+  --navy: #1e3a5f;
+  --link-blue: #2563eb;
+  --sky: #93c5fd;
+  --paper: #f5f5f4;
+
+  /* neutrals */
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --ink: var(--ink-base);
+  --text-2: #44403c;
+  --muted: #6b6763;
+  --muted-on-lane: #57534e;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+  --lane: #ecebe9;
+
+  /* tints */
+  --accent-tint: #e6f4f2;
+  --blue-tint: #e3eefc;
+  --tag: #efeeec;
+  --selected: #f3faf9;
+  --link: var(--link-blue);
+
+  /* status (board column dots and pills) */
+  --status-review: #93c5fd;
+  --status-accepted: #2563eb;
+  --status-planned: #1e3a5f;
+  --status-progress: #0f766e;
+  --status-delivered: #1c1917;
+  --status-cancelled: #a8a29e;
+  --status-declined: #d6d3d1;
+
+  color-scheme: light;
+}
+
+.dark {
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-deep: #ccfbf1;
+  --navy: #93c5fd;
+  --bg: #1c1917;
+  --surface: #262321;
+  --ink: #f5f5f4;
+  --text-2: #d6d3d1;
+  --muted: #a8a29e;
+  --muted-on-lane: #b5b0ab;
+  --line: #3a3633;
+  --line-strong: #48433f;
+  --lane: #221f1d;
+  --accent-tint: #12302d;
+  --blue-tint: #142a40;
+  --tag: #2e2a27;
+  --selected: #1a2b29;
+  --link: #93c5fd;
+  --status-planned: #60a5fa;
+  --status-delivered: #f5f5f4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-muted-lane: var(--muted-on-lane);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-lane: var(--lane);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+  --color-navy: var(--navy);
+  --color-link: var(--link);
+  --color-accent-tint: var(--accent-tint);
+  --color-blue-tint: var(--blue-tint);
+  --color-tag: var(--tag);
+  --color-selected: var(--selected);
+  --color-signal: var(--accent);
+  --color-gap: #b7791f;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* 14px cards and panels, 10px buttons and inputs, 6px tags */
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-2xl--letter-spacing: -0.02em;
+}
+
+@layer base {
+  /* 18px stroke icons at 1.8 weight (Lucide) */
+  .lucide {
+    stroke-width: 1.8;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'tnum' 1;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link-blue);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--sky);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

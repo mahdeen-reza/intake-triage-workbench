@@ -1,0 +1,233 @@
+{
+  "_note": "Invented demo data (DECISIONS D8). Requesters are the four demo users; no real people. Loaded only when SEED_DEMO_DATA=true (local dev). PMs may replace these.",
+  "requests": [
+    {
+      "key": "demo-security-flag",
+      "title": "Flag compromised merchant accounts in Salesforce for Support",
+      "type": "new",
+      "existing_work_ref": null,
+      "existing_work_unknown": false,
+      "business_units": [
+        "All"
+      ],
+      "regions": [
+        "Global"
+      ],
+      "department": "Support",
+      "problem": "When a merchant account or email is compromised, Support learns about it through chat word of mouth, so agents can miss it in later contacts with the merchant.",
+      "desired_outcome": "Every agent sees a clear security flag on the account during any interaction.",
+      "expected_benefit": "Lower risk of payout fraud and account takeover; fewer escalations to Security.",
+      "private_fields": [],
+      "function": "Support",
+      "timing_kind": "unknown",
+      "target_cycle": null,
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee2@example.com",
+      "status": "approved",
+      "confirmed_function": "Support",
+      "assigned_pm_email": "demo.pm@example.com",
+      "public_summary": "Show a security flag on compromised merchant accounts so Support handles them safely.",
+      "is_published": true,
+      "votes_from": [
+        "demo.employee1@example.com"
+      ],
+      "needs_info_question": null
+    },
+    {
+      "key": "demo-private-answers",
+      "title": "Show commission clawback risk before a deal is closed",
+      "type": "new",
+      "existing_work_ref": null,
+      "existing_work_unknown": false,
+      "business_units": [
+        "Mid-Market"
+      ],
+      "regions": [
+        "NA"
+      ],
+      "department": "Direct Sales",
+      "problem": "Account Executives only learn that a deal triggers a commission clawback after payroll runs, which has caused disputes with two named reps this quarter.",
+      "desired_outcome": "Reps see a clawback warning on the opportunity before they move it to Closed Won.",
+      "expected_benefit": "Fewer commission disputes escalated to Sales leadership and Finance each month.",
+      "private_fields": [
+        "problem",
+        "expected_benefit"
+      ],
+      "function": "Sales Productivity",
+      "timing_kind": "quarter",
+      "target_cycle": "FY28 Q1",
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee1@example.com",
+      "status": "in_triage",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": null,
+      "is_published": false,
+      "votes_from": [],
+      "needs_info_question": null
+    },
+    {
+      "key": "demo-target-date",
+      "title": "Route Payments onboarding cases to the right queue before launch",
+      "type": "new",
+      "existing_work_ref": null,
+      "existing_work_unknown": false,
+      "business_units": [
+        "SMB"
+      ],
+      "regions": [
+        "EMEA"
+      ],
+      "department": null,
+      "problem": "Payments onboarding cases for new SMB merchants land in the general Support queue, and agents reassign them by hand, adding about a day to activation.",
+      "desired_outcome": "New Payments onboarding cases go straight to the Payments onboarding queue.",
+      "expected_benefit": "Merchants activate Payments a day sooner; Support agents stop triaging these cases by hand.",
+      "private_fields": [],
+      "function": "Payments",
+      "timing_kind": "date",
+      "target_cycle": null,
+      "target_date": "2027-03-01",
+      "timing_reason": "The EMEA Payments launch starts on 1 March 2027 and routing must work on day one.",
+      "requester_email": "demo.employee2@example.com",
+      "status": "submitted",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": null,
+      "is_published": false,
+      "votes_from": [],
+      "needs_info_question": null
+    },
+    {
+      "key": "demo-scope-change",
+      "title": "Extend the merchant security flag to Zendesk tickets",
+      "type": "scope_change",
+      "existing_work_ref": "demo-security-flag",
+      "existing_work_unknown": false,
+      "business_units": [
+        "All"
+      ],
+      "regions": [
+        "Global"
+      ],
+      "department": "Support",
+      "problem": "The approved security flag only shows in Salesforce, but most first contacts with merchants happen in Zendesk, where agents cannot see it.",
+      "desired_outcome": "The same security flag shows on the Zendesk ticket sidebar for the merchant.",
+      "expected_benefit": "Agents catch compromised accounts at first contact instead of after escalation.",
+      "private_fields": [],
+      "function": "Support",
+      "timing_kind": "none",
+      "target_cycle": null,
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee2@example.com",
+      "status": "submitted",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": null,
+      "is_published": false,
+      "votes_from": [],
+      "needs_info_question": null
+    },
+    {
+      "key": "demo-reprioritization-unknown",
+      "title": "Bring forward the quote approval clean-up for Mid-Market renewals",
+      "type": "reprioritization",
+      "existing_work_ref": null,
+      "existing_work_unknown": true,
+      "business_units": [
+        "Mid-Market"
+      ],
+      "regions": [
+        "NA",
+        "EMEA"
+      ],
+      "department": "Direct Sales",
+      "problem": "Renewal quotes for Mid-Market need two manual approvals that no longer match the discount policy, so renewals stall for days at quarter end.",
+      "desired_outcome": "Renewal quotes within policy go through without manual approval.",
+      "expected_benefit": "Faster renewals at quarter end and fewer late-quarter escalations to Deal Desk.",
+      "private_fields": [],
+      "function": "Configure, Price, Quote",
+      "timing_kind": "unknown",
+      "target_cycle": null,
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee1@example.com",
+      "status": "needs_info",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": null,
+      "is_published": false,
+      "votes_from": [],
+      "needs_info_question": "Which existing project or issue tracker item should move earlier? We could not find the original request."
+    },
+    {
+      "key": "demo-not-sure",
+      "title": "Let merchants see their open requests in one place",
+      "type": "new",
+      "existing_work_ref": null,
+      "existing_work_unknown": false,
+      "business_units": [
+        "SMB",
+        "Mid-Market"
+      ],
+      "regions": [
+        "Global"
+      ],
+      "department": "Support",
+      "problem": "Merchants contact us in chat, email and phone, and cannot see the status of their open requests, so they contact us again to ask for updates.",
+      "desired_outcome": "Merchants see all their open requests and statuses in one view.",
+      "expected_benefit": "Fewer repeat contacts asking for updates and better merchant satisfaction scores.",
+      "private_fields": [],
+      "function": null,
+      "timing_kind": "quarter",
+      "target_cycle": "FY28 Q1",
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee2@example.com",
+      "status": "submitted",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": null,
+      "is_published": false,
+      "votes_from": [],
+      "needs_info_question": null
+    },
+    {
+      "key": "demo-published-unapproved",
+      "title": "Sync Gong call summaries to the Salesforce opportunity",
+      "type": "new",
+      "existing_work_ref": null,
+      "existing_work_unknown": false,
+      "business_units": [
+        "All"
+      ],
+      "regions": [
+        "Global"
+      ],
+      "department": "Direct Sales",
+      "problem": "Managers reviewing deals open Gong separately to find what was said on calls, so pipeline reviews take longer and key details get missed.",
+      "desired_outcome": "Each opportunity shows the latest Gong call summaries in Salesforce.",
+      "expected_benefit": "Shorter pipeline reviews and fewer deals reviewed without call context.",
+      "private_fields": [],
+      "function": "Sales Engagement",
+      "timing_kind": "none",
+      "target_cycle": null,
+      "target_date": null,
+      "timing_reason": null,
+      "requester_email": "demo.employee1@example.com",
+      "status": "in_triage",
+      "confirmed_function": null,
+      "assigned_pm_email": null,
+      "public_summary": "Show Gong call summaries on Salesforce opportunities so deal reviews have call context.",
+      "is_published": true,
+      "votes_from": [
+        "demo.employee1@example.com",
+        "demo.employee2@example.com",
+        "demo.pm@example.com"
+      ],
+      "needs_info_question": null
+    }
+  ]
+}

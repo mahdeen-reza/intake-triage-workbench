@@ -1,0 +1,997 @@
+{
+  "function": [
+    {
+      "list": "function",
+      "label": "Acquisition",
+      "description": "Demand generation, campaigns and lead capture.",
+      "sort": 0,
+      "metadata": {
+        "group": "journey",
+        "squad": "A",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "Capture campaign source on web-form leads",
+          "Fix lead capture from a new landing page"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Prospecting",
+      "description": "Finding, enriching and routing prospects before first outreach.",
+      "sort": 1,
+      "metadata": {
+        "group": "journey",
+        "squad": "A",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "Upload and assign prospect lists",
+          "Enrich prospects before first outreach"
+        ],
+        "confused_with": "Qualification: the definition says routing, but lead routing to SDRs runs under Qualification today.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Qualification",
+      "description": "Lead scoring, qualification criteria and hand-off rules between sales teams.",
+      "sort": 2,
+      "metadata": {
+        "group": "journey",
+        "squad": "B",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "Change MQL or SQL criteria",
+          "New lead scoring model",
+          "SDR-to-AE acceptance rules"
+        ],
+        "confused_with": "Prospecting (routing), Sales Engagement (cadence enrollment), Customer Success (segment fields on the lead).",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Sales Engagement",
+      "description": "Cadences, sequences and activity visibility through the sales cycle.",
+      "sort": 3,
+      "metadata": {
+        "group": "journey",
+        "squad": "B",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "New cadence or sequence steps",
+          "Activity visibility for sales managers"
+        ],
+        "confused_with": "Qualification, when the request is about which leads enter a cadence.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Sales Productivity",
+      "description": "Territories, capacity, forecasting and friction in core sales workflows.",
+      "sort": 4,
+      "metadata": {
+        "group": "journey",
+        "squad": "D",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Territory or capacity changes",
+          "Forecast accuracy reporting"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Configure, Price, Quote",
+      "description": "Product configuration, pricing, discount approvals and quotes.",
+      "sort": 5,
+      "metadata": {
+        "group": "journey",
+        "squad": "D",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "New discount approval rule",
+          "Quote template change"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Checkout Experience",
+      "description": "Self-serve discovery, trial and purchase.",
+      "sort": 6,
+      "metadata": {
+        "group": "journey",
+        "squad": "D",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Self-serve trial to purchase flow",
+          "Online checkout change"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Provisioning",
+      "description": "Post-sale fulfilment and activation, from contract to live.",
+      "sort": 7,
+      "metadata": {
+        "group": "journey",
+        "squad": "D",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Provisioning step after contract",
+          "Activation status visibility"
+        ],
+        "confused_with": "Onboarding: contract to live state here, contract to value there.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Billing",
+      "description": "Invoices, payment collection, credits and billing accuracy.",
+      "sort": 8,
+      "metadata": {
+        "group": "journey",
+        "squad": "D",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Credit or adjustment workflow",
+          "Invoice accuracy check"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Onboarding",
+      "description": "Supports onboarding teams through structured workflows, milestones and visibility, from contract to value.",
+      "sort": 9,
+      "metadata": {
+        "group": "journey",
+        "squad": "B",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "Onboarding milestone tracking",
+          "Task assignment for onboarding specialists"
+        ],
+        "confused_with": "Provisioning, for provisioning and go-live steps.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Support",
+      "description": "Issue resolution, case management, service workflows and customer communications.",
+      "sort": 10,
+      "metadata": {
+        "group": "journey",
+        "squad": "C",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "Case routing change",
+          "New support messaging channel"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Partners",
+      "description": "Channel partner onboarding, incentives and integrations.",
+      "sort": 11,
+      "metadata": {
+        "group": "enabler",
+        "squad": "E",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Partner portal access",
+          "Partner incentive tracking"
+        ],
+        "confused_with": "Qualification, when partner-sourced leads need intake or routing.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Vendors",
+      "description": "Supplier and vendor ecosystem workflows and performance visibility.",
+      "sort": 12,
+      "metadata": {
+        "group": "enabler",
+        "squad": "E",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Supplier performance visibility"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Payments",
+      "description": "Payment processing, transaction visibility, reconciliation and risk.",
+      "sort": 13,
+      "metadata": {
+        "group": "enabler",
+        "squad": "E",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Underwriting status in Salesforce",
+          "Payments reconciliation view"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Lending",
+      "description": "Servicing, repayment tracking and performance monitoring for the lending product.",
+      "sort": 14,
+      "metadata": {
+        "group": "enabler",
+        "squad": "E",
+        "squad_lead": "Lead 2",
+        "examples": [
+          "Loan repayment tracking"
+        ],
+        "confused_with": null,
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Customer Success",
+      "description": "Customer segmentation, lifecycle analytics and growth prioritisation.",
+      "sort": 15,
+      "metadata": {
+        "group": "enabler",
+        "squad": "A",
+        "squad_lead": "Lead 1",
+        "examples": [
+          "New merchant segment definition",
+          "Lifecycle analytics"
+        ],
+        "confused_with": "Qualification, when the segment has to be captured on the lead.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "AI & Automation",
+      "description": "Shared foundations for data access, automation and AI-assisted workflows.",
+      "sort": 16,
+      "metadata": {
+        "group": "enabler",
+        "squad": null,
+        "squad_lead": null,
+        "examples": [
+          "Shared data access for AI use cases",
+          "Automation foundation used by several functions"
+        ],
+        "confused_with": "Any function whose workflow the AI feature changes. A possible rule: pick that function, and use AI & Automation for shared foundations.",
+        "note": "Examples and confused-with notes are illustrative starting points from the routing design; each PM replaces them with real examples."
+      }
+    },
+    {
+      "list": "function",
+      "label": "Not sure",
+      "description": "None of these is clearly right. An IS PM will assign the Function during triage.",
+      "sort": 99,
+      "metadata": {
+        "is_not_sure": true
+      }
+    }
+  ],
+  "business_unit": [
+    {
+      "list": "business_unit",
+      "label": "SMB",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Mid-Market",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Enterprise",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Online",
+      "sort": 3,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Marketplace",
+      "sort": 4,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Payments",
+      "sort": 5,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "Lending",
+      "sort": 6,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "business_unit",
+      "label": "All",
+      "sort": 7,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "region": [
+    {
+      "list": "region",
+      "label": "NA",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "region",
+      "label": "EMEA",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "region",
+      "label": "APAC",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "region",
+      "label": "Global",
+      "sort": 3,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "system": [
+    {
+      "list": "system",
+      "label": "Salesforce",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Zendesk",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Intercom",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "NetSuite",
+      "sort": 3,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Chat",
+      "sort": 4,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Issue tracker",
+      "sort": 5,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Looker",
+      "sort": 6,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "HubSpot",
+      "sort": 7,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Stripe",
+      "sort": 8,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Zuora",
+      "sort": 9,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "system",
+      "label": "Other",
+      "sort": 10,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "impact_unit": [
+    {
+      "list": "impact_unit",
+      "label": "hours",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "$",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "%",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "merchants",
+      "sort": 3,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "tickets",
+      "sort": 4,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "cases",
+      "sort": 5,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "impact_unit",
+      "label": "FTE",
+      "sort": 6,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "request_type": [
+    {
+      "list": "request_type",
+      "label": "New",
+      "value": "new",
+      "sort": 0,
+      "metadata": {
+        "shows_existing_work_ref": false
+      }
+    },
+    {
+      "list": "request_type",
+      "label": "Scope change",
+      "value": "scope_change",
+      "sort": 1,
+      "metadata": {
+        "shows_existing_work_ref": true
+      }
+    },
+    {
+      "list": "request_type",
+      "label": "Reprioritization/timing",
+      "value": "reprioritization",
+      "sort": 2,
+      "metadata": {
+        "shows_existing_work_ref": true
+      }
+    }
+  ],
+  "showstopper_category": [
+    {
+      "list": "showstopper_category",
+      "label": "Outage",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "showstopper_category",
+      "label": "Major bug",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "showstopper_category",
+      "label": "Security/Legal/Compliance",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "team_role": [
+    {
+      "list": "team_role",
+      "label": "Impacted",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "team_role",
+      "label": "Approver",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "team_role",
+      "label": "Dependency",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "reject_reason": [
+    {
+      "list": "reject_reason",
+      "label": "Out of IS scope",
+      "sort": 0,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Duplicate of existing request",
+      "sort": 1,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Insufficient business case",
+      "sort": 2,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Already delivered / existing capability",
+      "sort": 3,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Superseded by another initiative",
+      "sort": 4,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Requester withdrew",
+      "sort": 5,
+      "description": null,
+      "metadata": {}
+    },
+    {
+      "list": "reject_reason",
+      "label": "Other",
+      "sort": 6,
+      "description": null,
+      "metadata": {}
+    }
+  ],
+  "tmo": [],
+  "team": [],
+  "department": [
+    {
+      "list": "department",
+      "label": "Account Management",
+      "sort": 0,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Brand",
+      "sort": 1,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Customer Success",
+      "sort": 2,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Data",
+      "sort": 3,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Design",
+      "sort": 4,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Direct Sales",
+      "sort": 5,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Facilities",
+      "sort": 6,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Finance",
+      "sort": 7,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Information Security",
+      "sort": 8,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "IS",
+      "sort": 9,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "IT",
+      "sort": 10,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Legal",
+      "sort": 11,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Marketing",
+      "sort": 12,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Operations",
+      "sort": 13,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Partner Development",
+      "sort": 14,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "People and Culture",
+      "sort": 15,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Product Design",
+      "sort": 16,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Product Management",
+      "sort": 17,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Product Marketing",
+      "sort": 18,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Professional Services",
+      "sort": 19,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Quality Assurance",
+      "sort": 20,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Sales Development",
+      "sort": 21,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Sales Enablement",
+      "sort": 22,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Sales Engineering",
+      "sort": 23,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Sales Operations",
+      "sort": 24,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Software Development",
+      "sort": 25,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    },
+    {
+      "list": "department",
+      "label": "Support",
+      "sort": 26,
+      "description": null,
+      "metadata": {
+        "source": "Invented department list"
+      }
+    }
+  ],
+  "theme": [],
+  "_todo": "PMs: review each Function's definition and keep two real examples. tmo, team, theme lists stay empty until PMs supply them. department = invented department names, alphabetical. reject_reason is a starting suggestion.",
+  "planning_cycles": [
+    {
+      "label": "FY27 Q4",
+      "cutoff_date": "2026-12-04",
+      "quarter_start": "2027-01-01",
+      "quarter_end": "2027-03-31",
+      "is_open": false
+    },
+    {
+      "label": "FY28 Q1",
+      "cutoff_date": "2027-03-12",
+      "quarter_start": "2027-04-01",
+      "quarter_end": "2027-06-30",
+      "is_open": true
+    }
+  ],
+  "timing_kind": [
+    {
+      "list": "timing_kind",
+      "label": "No deadline",
+      "value": "none",
+      "sort": 0,
+      "metadata": {}
+    },
+    {
+      "list": "timing_kind",
+      "label": "Unknown",
+      "value": "unknown",
+      "sort": 1,
+      "metadata": {}
+    },
+    {
+      "list": "timing_kind",
+      "label": "Target quarter",
+      "value": "quarter",
+      "sort": 2,
+      "metadata": {
+        "needs": "target_cycle_id",
+        "reason": "optional"
+      }
+    },
+    {
+      "list": "timing_kind",
+      "label": "Target date",
+      "value": "date",
+      "sort": 3,
+      "metadata": {
+        "needs": "target_date",
+        "reason": "required"
+      }
+    }
+  ],
+  "status": [
+    {
+      "value": "draft",
+      "note": ""
+    },
+    {
+      "value": "submitted",
+      "note": ""
+    },
+    {
+      "value": "in_triage",
+      "note": ""
+    },
+    {
+      "value": "needs_info",
+      "note": ""
+    },
+    {
+      "value": "approved",
+      "note": "in approving PM's queue"
+    },
+    {
+      "value": "planned",
+      "note": ""
+    },
+    {
+      "value": "in_progress",
+      "note": ""
+    },
+    {
+      "value": "delivered",
+      "note": ""
+    },
+    {
+      "value": "rejected",
+      "note": "stays published if it was"
+    },
+    {
+      "value": "duplicate",
+      "note": "stays published if it was"
+    },
+    {
+      "value": "cancelled",
+      "note": "stays published if it was; public reason when published"
+    },
+    {
+      "value": "archived",
+      "note": "legacy only, read-only"
+    }
+  ],
+  "_publishing": "Request board visibility is the separate is_published flag, not a status."
+}

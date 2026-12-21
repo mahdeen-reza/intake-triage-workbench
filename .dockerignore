@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+dist
+coverage
+.git
+.github
+.env
+.env.*
+!.env.example
+# Employee data: never in any image layer
+**/legacy_requests.json
+**/legacy_requests.csv
+**/review_queue.csv
+**/sheet.json

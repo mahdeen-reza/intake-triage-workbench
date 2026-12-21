@@ -1,0 +1,2314 @@
+[
+ {
+  "legacy_id": "LEG-9001",
+  "legacy_row": 2,
+  "submitted_at": "2025-05-20T15:17:48",
+  "submitted_fq": "FY26 Q1",
+  "requester_email": "ingrid.solberg@intake-mock.invalid",
+  "requester_name": "Ingrid Solberg",
+  "requester_name_raw": "Ingrid Solberg",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [],
+  "regions": [],
+  "business_region_raw": "Not sure",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": "Ideally Q1",
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": "Q1"
+  },
+  "objective": "Prospects who ask for a demo wait for a rep to email them back with times. We would like a booking step on the web form that offers open slots from the assigned rep's calendar and logs the meeting in Salesforce.",
+  "current_state": "Reps copy times into an email by hand and the meeting is often logged late or not at all.",
+  "business_case": "Faster first meetings; we think roughly 15% of demo requests go cold before a time is agreed.",
+  "desired_state": "Prospect books a slot in one step and the event appears on the lead record automatically.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Inbound sales",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 64,
+  "missing_fields": [
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN",
+   "UNMAPPED_BU_REGION"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9002",
+  "legacy_row": 3,
+  "submitted_at": "2025-05-21T09:53:39",
+  "submitted_fq": "FY26 Q1",
+  "requester_email": "tobias.brennan@intake-mock.invalid",
+  "requester_name": "Tobias Brennan",
+  "requester_name_raw": "Tobias Brennan",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market - NA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "N/A",
+  "timing": {
+   "raw": "6/20/2025",
+   "asap": false,
+   "needed_by": "2025-06-20",
+   "quarter_hint": null
+  },
+  "objective": "Extend the hardware RMA case form in Zendesk with serial number and courier tracking fields, which were left out of the first release of the form.",
+  "current_state": "Agents paste serial numbers and tracking links into internal notes, so they cannot be searched or reported on.",
+  "business_case": "Saves agents about 3 hours a week hunting for RMA details in notes.",
+  "desired_state": "Serial number and tracking number are structured fields, visible in the RMA view and in Looker.",
+  "scope": "In scope: two new fields on the RMA form and a view update. Out: courier API integration.",
+  "risks": "Low - additive fields only.",
+  "teams_impacted": "Yes - Hardware support leads",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": true,
+  "in_is_scope": true,
+  "systems_impacted": [
+   "Zendesk",
+   "Looker"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "risks"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9003",
+  "legacy_row": 4,
+  "submitted_at": "2025-06-11T16:48:42",
+  "submitted_fq": "FY26 Q1",
+  "requester_email": "elodie.marchetti@intake-mock.invalid",
+  "requester_name": "Elodie Marchetti",
+  "requester_name_raw": "Elodie Marchetti",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "All"
+  ],
+  "regions": [
+   "Global"
+  ],
+  "business_region_raw": "All BUs, global",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "Retention",
+  "timing": {
+   "raw": "As soon as possible, before 8/1/2025",
+   "asap": true,
+   "needed_by": "2025-08-01",
+   "quarter_hint": null
+  },
+  "objective": "The renewal reminder automation only fires for monthly subscriptions. We need it to cover annual contracts too, sending the first reminder 60 days before the term ends.",
+  "current_state": "Annual renewals are tracked on a spreadsheet by the account management team and reminders go out manually.",
+  "business_case": "About 1,200 annual contracts renew each year; missed reminders lead to avoidable lapses.",
+  "desired_state": "Annual contracts receive the same automated reminder sequence as monthly ones, with the term end date pulled from Zuora.",
+  "scope": "Reminder automation and the renewal date field. Pricing changes are out of scope.",
+  "risks": "Wrong dates could send reminders to customers who already renewed.",
+  "teams_impacted": "Account Management, Billing",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Zuora"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9004",
+  "legacy_row": 5,
+  "submitted_at": "2025-07-11T09:54:36",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "mireille.duval@intake-mock.invalid",
+  "requester_name": "Mireille Duval",
+  "requester_name_raw": "Mireille Duval",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "SMB EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": "Q3 if possible",
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": "Q3"
+  },
+  "objective": "Validate EU VAT numbers when a new account is created, so invoices carry a valid number from day one.",
+  "current_state": "VAT numbers are typed as free text and errors are found only when finance chases a rejected invoice.",
+  "business_case": "Fewer invoice corrections",
+  "desired_state": "Invalid numbers are flagged on the account before the first invoice.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Finance",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 57,
+  "missing_fields": [
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "business_case",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9005",
+  "legacy_row": 6,
+  "submitted_at": "2025-07-11T15:13:43",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "callum.ferreira@intake-mock.invalid",
+  "requester_name": "Callum Ferreira",
+  "requester_name_raw": "Callum Ferreira",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Enterprise"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Enterprise - North America",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "Enterprise growth",
+  "timing": {
+   "raw": "8/20/2025",
+   "asap": false,
+   "needed_by": "2025-08-20",
+   "quarter_hint": null
+  },
+  "objective": "Create a separate onboarding checklist for enterprise course customers in Salesforce, since their setup steps differ from mid-market and SMB.",
+  "current_state": "Enterprise onboarding specialists use the generic checklist and skip half of the steps.",
+  "business_case": "Shorter setup time for enterprise customers; currently around 6 weeks.",
+  "desired_state": "A enterprise-specific checklist that onboarding specialists can tick off on the account.",
+  "scope": "Checklist template and the assignment rule.",
+  "risks": "None expected",
+  "teams_impacted": "Enterprise onboarding team",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "risks"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9006",
+  "legacy_row": 7,
+  "submitted_at": "2025-08-07T11:55:01",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "hana.whitlock@intake-mock.invalid",
+  "requester_name": "Hana Whitlock",
+  "requester_name_raw": "Hana Whitlock",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA",
+   "EMEA"
+  ],
+  "business_region_raw": "Mid-Market NA + EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": "9/1/2025",
+   "asap": false,
+   "needed_by": "2025-09-01",
+   "quarter_hint": null
+  },
+  "objective": "Require a next step and next step date on opportunities in the proposal stage, so stalled deals stand out in pipeline reviews.",
+  "current_state": "Next steps are optional free text and most proposal-stage deals have none recorded.",
+  "business_case": "Managers spend the first half of each pipeline review asking for status.",
+  "desired_state": "Every proposal-stage opportunity shows a dated next step, and overdue ones are highlighted.",
+  "scope": "One date field and a validation rule on stage change.",
+  "risks": "Reps may enter placeholder dates to get past the rule.",
+  "teams_impacted": "Sales ops",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "teams_impacted"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-903"
+ },
+ {
+  "legacy_id": "LEG-9007",
+  "legacy_row": 8,
+  "submitted_at": "2025-08-18T16:07:08",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "rafael.quintero@intake-mock.invalid",
+  "requester_name": "Rafael Quintero",
+  "requester_name_raw": "Rafael Quintero",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA",
+   "EMEA"
+  ],
+  "business_region_raw": "Mid-Market - NA & EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": "By 9/1/2025",
+   "asap": false,
+   "needed_by": "2025-09-01",
+   "quarter_hint": null
+  },
+  "objective": "Require a next step and next step date on opportunities in the proposal stage, so stalled deals stand out in pipeline reviews.",
+  "current_state": "No way to see which deals are stuck.",
+  "business_case": "Needed for weekly pipeline calls.",
+  "desired_state": "Next step date on opportunities.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Sales leadership, Marketing",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 50,
+  "missing_fields": [
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "desired_state"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-903"
+ },
+ {
+  "legacy_id": "LEG-9008",
+  "legacy_row": 9,
+  "submitted_at": "2025-08-19T17:01:04",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "jonah.okafor@intake-mock.invalid",
+  "requester_name": "Jonah Okafor",
+  "requester_name_raw": "Jonah Okafor",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Payments"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Payments (NA)",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "N/A",
+  "timing": {
+   "raw": "ASAP",
+   "asap": true,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Send chargeback notifications to the merchant's primary contact instead of the generic account email, which is often unmonitored.",
+  "current_state": "Merchants miss the response window because the notice goes to an old address.",
+  "business_case": "Lost disputes cost us and the merchant; around 40 cases a month miss the deadline.",
+  "desired_state": "Notice goes to the primary contact with a copy to the account owner.",
+  "scope": "Notification rule only.",
+  "risks": "Contact data quality",
+  "teams_impacted": "Payments operations",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 86,
+  "missing_fields": [],
+  "thin_fields": [
+   "scope",
+   "risks"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9009",
+  "legacy_row": 10,
+  "submitted_at": "2025-09-12T10:34:29",
+  "submitted_fq": "FY26 Q2",
+  "requester_email": "yuki.tanabe@intake-mock.invalid",
+  "requester_name": "Yuki Tanabe",
+  "requester_name_raw": "Yuki Tanabe",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "NA",
+   "EMEA",
+   "APAC"
+  ],
+  "business_region_raw": "SMB - NA, EMEA, APAC",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Post an alert in a chat channel whenever a support ticket is opened by a top-tier SMB account.",
+  "current_state": "Account managers only hear about issues when the customer calls them directly.",
+  "business_case": "Protect revenue on our largest accounts.",
+  "desired_state": "Channel alert with a link to the ticket and the account owner tagged.",
+  "scope": "Zendesk trigger and chat webhook.",
+  "risks": "Channel noise if the tier list is too broad.",
+  "teams_impacted": "Yes - Account Management, Support",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": true,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Zendesk",
+   "Chat"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "scope"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9010",
+  "legacy_row": 11,
+  "submitted_at": "2025-10-07T08:26:15",
+  "submitted_fq": "FY26 Q3",
+  "requester_email": "leila.haddad@intake-mock.invalid",
+  "requester_name": "Leila Haddad",
+  "requester_name_raw": "Leila Haddad (on behalf of Hana Whitlock)",
+  "on_behalf_of": "Hana Whitlock",
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "All"
+  ],
+  "regions": [
+   "Global"
+  ],
+  "business_region_raw": "Global - all BUs",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "Pipeline health",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Build a Looker dashboard that shows lead response time by team and channel.",
+  "current_state": null,
+  "business_case": "Response time drives conversion.",
+  "desired_state": "Weekly dashboard for sales leaders.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Sales leaders",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Looker"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 29,
+  "missing_fields": [
+   "current_state",
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "objective",
+   "business_case",
+   "desired_state",
+   "teams_impacted"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9011",
+  "legacy_row": 12,
+  "submitted_at": "2025-10-15T15:09:13",
+  "submitted_fq": "FY26 Q3",
+  "requester_email": "declan.moreau@intake-mock.invalid",
+  "requester_name": "Declan Moreau",
+  "requester_name_raw": "Declan Moreau",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Online"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "Online EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Route Intercom conversations to French, German or Dutch speaking agents based on the visitor's browser language.",
+  "current_state": "All chats land in one English queue and agents reassign them by hand during the shift.",
+  "business_case": "Saves about 20 minutes per agent per shift.",
+  "desired_state": "Chats arrive in the right language queue on first contact.",
+  "scope": "Routing rules in Intercom; no new headcount.",
+  "risks": "Browser language is not always the customer's preferred language.",
+  "teams_impacted": "EMEA support",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Intercom"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "teams_impacted"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9012",
+  "legacy_row": 13,
+  "submitted_at": "2025-11-03T22:08:40",
+  "submitted_fq": "FY26 Q3",
+  "requester_email": "oren.blackwood@intake-mock.invalid",
+  "requester_name": "Oren Blackwood",
+  "requester_name_raw": "Oren Blackwood",
+  "on_behalf_of": null,
+  "director_attested": false,
+  "request_type": "new",
+  "business_units": [
+   "Marketplace"
+  ],
+  "regions": [
+   "Global"
+  ],
+  "business_region_raw": "Marketplace, global",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Show on the Salesforce account whether a marketplace brand has published its catalogue, so reps know who is ready to sell.",
+  "current_state": "Reps check the platform admin page manually before each call.",
+  "business_case": "Saves rep time.",
+  "desired_state": "Catalogue status field on the account, refreshed daily.",
+  "scope": "Read-only field.",
+  "risks": null,
+  "teams_impacted": "Marketplace sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 71,
+  "missing_fields": [
+   "risks"
+  ],
+  "thin_fields": [
+   "business_case",
+   "scope"
+  ],
+  "quality_flags": [
+   "NOT_DIRECTOR"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9013",
+  "legacy_row": 14,
+  "submitted_at": "2025-11-06T12:12:48",
+  "submitted_fq": "FY26 Q3",
+  "requester_email": "sana.kapoor@intake-mock.invalid",
+  "requester_name": "Sana Kapoor",
+  "requester_name_raw": "Sana Kapoor",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "SMB NA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "N/A",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "When a rep leaves, reassign their open opportunities and accounts in bulk based on territory rules rather than one record at a time.",
+  "current_state": "Sales ops spends a full day per departure reassigning records one by one.",
+  "business_case": "Roughly 8 hours saved per departure, about 30 departures a year.",
+  "desired_state": "A single bulk reassignment action driven by territory.",
+  "scope": "In scope: accounts, open opportunities and open tasks.",
+  "risks": "Wrong territory data would move records to the wrong owner.",
+  "teams_impacted": "Sales ops, HR",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "teams_impacted"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9014",
+  "legacy_row": 15,
+  "submitted_at": "2025-12-05T09:23:26",
+  "submitted_fq": "FY26 Q3",
+  "requester_email": "freya.castellano@intake-mock.invalid",
+  "requester_name": "Freya Castellano",
+  "requester_name_raw": "Freya Castellano",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "SMB",
+   "Mid-Market"
+  ],
+  "regions": [
+   "Global"
+  ],
+  "business_region_raw": "Mid-Market and SMB - Global",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Bring NPS survey scores into Salesforce so account managers can see sentiment before a renewal conversation.",
+  "current_state": "Scores live in a separate survey tool that few people can access.",
+  "business_case": "https://example.invalid/business-case/nps-in-crm",
+  "desired_state": "Latest score and comment on the account page.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Account Management",
+  "business_case_has_link": true,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 71,
+  "missing_fields": [
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN",
+   "BUSINESS_CASE_LINK_ONLY"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9015",
+  "legacy_row": 16,
+  "submitted_at": "2026-01-08T20:35:54",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "mateo.halvorsen@intake-mock.invalid",
+  "requester_name": "Mateo Halvorsen",
+  "requester_name_raw": "Mateo Halvorsen",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "APAC"
+  ],
+  "business_region_raw": "SMB - APAC",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Scheduled callback tasks use the agent's time zone instead of the customer's, so APAC customers get called at the wrong hour.",
+  "current_state": "Agents convert times in their heads.",
+  "business_case": "Missed callbacks",
+  "desired_state": "Callback times stored and shown in the customer's local time.",
+  "scope": "Task time zone handling.",
+  "risks": "Daylight saving edge cases",
+  "teams_impacted": "APAC sales and support",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 71,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "scope",
+   "risks"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9016",
+  "legacy_row": 17,
+  "submitted_at": "2026-01-23T18:07:07",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "nico.vasquez@intake-mock.invalid",
+  "requester_name": "Nico Vasquez",
+  "requester_name_raw": "Nico Vasquez",
+  "on_behalf_of": null,
+  "director_attested": false,
+  "request_type": "scope_change",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market NA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Add store count and current POS provider to the web-to-lead form we launched last quarter.",
+  "current_state": "SDRs ask these two questions on every first call.",
+  "business_case": "Shorter qualification calls.",
+  "desired_state": "Both answers on the lead before the first call.",
+  "scope": "Two form fields mapped to existing lead fields.",
+  "risks": "Longer form may lower completion.",
+  "teams_impacted": "SDR team",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 79,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "NOT_DIRECTOR"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9017",
+  "legacy_row": 18,
+  "submitted_at": "2026-02-05T04:55:13",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "mireille.duval@intake-mock.invalid",
+  "requester_name": "Mireille Duval",
+  "requester_name_raw": "Mireille Duval",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "Mid-Market - EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": "Compliance",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Create a ticket-tracked workflow for customer data deletion requests so we can prove each one was completed within 30 days.",
+  "current_state": "Requests arrive by email and are tracked in a shared inbox.",
+  "business_case": "Regulatory requirement; fines are possible if we miss the deadline.",
+  "desired_state": "Each request has an owner, a due date and an audit trail.",
+  "scope": "Intake form, issue-tracker project, reminder rule.",
+  "risks": "Requires legal sign-off on the steps.",
+  "teams_impacted": "Legal, Support, IS",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Issue tracker"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "archived",
+  "is_archived": true,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9018",
+  "legacy_row": 19,
+  "submitted_at": "2026-03-04T13:38:44",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "elodie.marchetti@intake-mock.invalid",
+  "requester_name": "Elodie Marchetti",
+  "requester_name_raw": "Elodie Marchetti",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "SMB EMEA",
+  "function_primary": "Onboarding",
+  "function_contributing": [],
+  "function_raw": "Onboarding",
+  "tmo_initiative_raw": "Activation",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Extend the onboarding assignment rule we built for NA to EMEA, so a specialist is assigned as soon as the deal closes.",
+  "current_state": "In EMEA the team lead assigns specialists from a weekly spreadsheet, which adds up to five days before first contact.",
+  "business_case": "Cutting the wait by 3-5 days should lift activation in the first 30 days.",
+  "desired_state": "Specialist assigned within one hour of closed won, using language and workload.",
+  "scope": "In scope: assignment rule and capacity settings for EMEA teams.",
+  "risks": "Capacity data must be kept up to date by team leads.",
+  "teams_impacted": "Yes - EMEA onboarding, Sales ops",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": true,
+  "in_is_scope": true,
+  "systems_impacted": [],
+  "ticket_keys": [
+   "MOCK-101"
+  ],
+  "ticket_title": "Auto-assign onboarding specialist on closed won (EMEA)",
+  "pm_note_raw": "MOCK-101: Auto-assign onboarding specialist on closed won (EMEA)",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-901"
+ },
+ {
+  "legacy_id": "LEG-9019",
+  "legacy_row": 20,
+  "submitted_at": "2026-03-10T20:26:12",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "oren.blackwood@intake-mock.invalid",
+  "requester_name": "Oren Blackwood",
+  "requester_name_raw": "Oren Blackwood",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Marketplace"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Marketplace NA",
+  "function_primary": "Prospecting",
+  "function_contributing": [],
+  "function_raw": "Prospecting",
+  "tmo_initiative_raw": "Marketplace outbound",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Track where each marketplace prospect sits in its lifecycle (target, engaged, trialling, customer, lapsed) on the Salesforce account so outbound reps can build lists by stage.",
+  "current_state": "Stage is inferred from opportunity history and differs from report to report.",
+  "business_case": "Outbound team targets 25% more meetings this fiscal year; clean stage data is a prerequisite.",
+  "desired_state": "A single lifecycle field, updated automatically from opportunity and subscription events.",
+  "scope": "In scope: lifecycle field, update rules, list views. Out: marketing automation changes.",
+  "risks": "Historical accounts need a one-time backfill.",
+  "teams_impacted": "Marketplace outbound, Marketing ops",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [
+   "MOCK-102"
+  ],
+  "ticket_title": "Marketplace account lifecycle stages in Salesforce",
+  "pm_note_raw": "MOCK-102: Marketplace account lifecycle stages in Salesforce",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-902"
+ },
+ {
+  "legacy_id": "LEG-9020",
+  "legacy_row": 21,
+  "submitted_at": "2026-03-12T09:45:22",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "callum.ferreira@intake-mock.invalid",
+  "requester_name": "Callum Ferreira",
+  "requester_name_raw": "Callum Ferreira",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Enterprise"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Enterprise NA",
+  "function_primary": "Sales Engagement",
+  "function_contributing": [],
+  "function_raw": "Sales Engagement",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Give enterprise reps a shared library of approved email templates in Salesforce, with open and reply tracking per template.",
+  "current_state": "Each rep keeps their own templates in personal drafts, and wording drifts from the approved pricing language.",
+  "business_case": "Consistent messaging across the enterprise team.",
+  "desired_state": "Reps pick a template from a shared folder and managers see which templates get replies.",
+  "scope": null,
+  "risks": "Not sure",
+  "teams_impacted": "Enterprise sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": "Requires discussion - confirm whether the template library in the current sales tool already covers this",
+  "status": "needs_info",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [
+   "scope"
+  ],
+  "thin_fields": [
+   "risks",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "PENDING_DISCUSSION"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9021",
+  "legacy_row": 22,
+  "submitted_at": "2026-03-16T06:38:58",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "hana.whitlock@intake-mock.invalid",
+  "requester_name": "Hana Whitlock",
+  "requester_name_raw": "Hana Whitlock",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market - NA",
+  "function_primary": "Support",
+  "function_contributing": [],
+  "function_raw": "Support",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Change the escalation macro so it also notifies the account manager by email when a mid-market ticket is escalated to tier 2.",
+  "current_state": "Account managers find out about escalations from the customer.",
+  "business_case": "Better customer experience.",
+  "desired_state": "Email to the account manager on each escalation.",
+  "scope": "Macro change.",
+  "risks": "Email volume",
+  "teams_impacted": "Mid-Market support",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": "Won't do - the account team view already shows open escalations",
+  "status": "rejected",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [],
+  "thin_fields": [
+   "business_case",
+   "scope",
+   "risks",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "WONT_DO"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9022",
+  "legacy_row": 23,
+  "submitted_at": "2026-03-16T07:23:21",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "jonah.okafor@intake-mock.invalid",
+  "requester_name": "Jonah Okafor",
+  "requester_name_raw": "Jonah Okafor",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Payments"
+  ],
+  "regions": [],
+  "business_region_raw": "Payments",
+  "function_primary": "Payments",
+  "function_contributing": [],
+  "function_raw": "Payments",
+  "tmo_initiative_raw": "Payments attach",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Let sales reps see the status of payments onboarding cases for their accounts without giving them access to risk or underwriting cases.",
+  "current_state": "Reps ask the payments team in chat for updates, several times a day.",
+  "business_case": "Removes around 50 status requests a week to the payments team.",
+  "desired_state": "Read-only list of onboarding cases on the account, filtered by case type.",
+  "scope": "In scope: sharing rule and related list. Out: risk case visibility.",
+  "risks": "Sharing must not expose risk cases.",
+  "teams_impacted": "Payments onboarding, Sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [
+   "Chat"
+  ],
+  "ticket_keys": [
+   "MOCK-103"
+  ],
+  "ticket_title": "Show payments onboarding cases to sales reps",
+  "pm_note_raw": "MOCK-103: Show payments onboarding cases to sales reps",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9023",
+  "legacy_row": 24,
+  "submitted_at": "2026-03-22T21:36:13",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "sana.kapoor@intake-mock.invalid",
+  "requester_name": "Sana Kapoor",
+  "requester_name_raw": "Sana Kapoor",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "NA",
+   "EMEA"
+  ],
+  "business_region_raw": "SMB - NA and EMEA",
+  "function_primary": "Configure, Price, Quote",
+  "function_contributing": [],
+  "function_raw": "Configure, Price, Quote",
+  "tmo_initiative_raw": "Margin",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Require approval for hardware discounts above a set threshold in CPQ, routed to the right sales manager by region.",
+  "current_state": "Discounts are approved over chat and the quote is edited afterwards, so there is no record of who agreed.",
+  "business_case": "Hardware margin leakage estimated at $40k per quarter.",
+  "desired_state": "Quotes over the threshold are locked until approved, with the approver recorded.",
+  "scope": "In scope: approval rules, thresholds per region, email notifications.",
+  "risks": "Slower quote turnaround at quarter end.",
+  "teams_impacted": "Sales, Deal desk, Finance",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [
+   "MOCK-104"
+  ],
+  "ticket_title": "Approval workflow for hardware discounts in CPQ",
+  "pm_note_raw": "MOCK-104: Approval workflow for hardware discounts in CPQ",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9024",
+  "legacy_row": 25,
+  "submitted_at": "2026-03-24T12:09:32",
+  "submitted_fq": "FY26 Q4",
+  "requester_email": "nico.vasquez@intake-mock.invalid",
+  "requester_name": "Nico Vasquez",
+  "requester_name_raw": "Nico Vasquez",
+  "on_behalf_of": null,
+  "director_attested": false,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market NA",
+  "function_primary": "Sales Engagement",
+  "function_contributing": [],
+  "function_raw": "Sales Engagement",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Field reps want to text prospects from Salesforce and keep the thread on the lead.",
+  "current_state": "Reps use personal phones and nothing is logged.",
+  "business_case": "Compliance and visibility.",
+  "desired_state": "Two-way SMS on the lead record.",
+  "scope": null,
+  "risks": "Opt-out handling",
+  "teams_impacted": "Field sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": "Requires discussion with legal on consent before scoping",
+  "status": "needs_info",
+  "is_archived": false,
+  "completeness_score": 50,
+  "missing_fields": [
+   "scope"
+  ],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "desired_state",
+   "risks",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "NOT_DIRECTOR",
+   "PENDING_DISCUSSION"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9025",
+  "legacy_row": 26,
+  "submitted_at": "2026-05-15T11:59:10",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "avery.lindqvist@intake-mock.invalid",
+  "requester_name": "Avery Lindqvist",
+  "requester_name_raw": "Avery Lindqvist",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "reprioritization",
+  "business_units": [
+   "Marketplace"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Marketplace - NA",
+  "function_primary": "Prospecting",
+  "function_contributing": [],
+  "function_raw": "Prospecting",
+  "tmo_initiative_raw": "Marketplace outbound",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Requesting that the marketplace lifecycle stage work be moved up; the outbound campaign starts next quarter and depends on it.",
+  "current_state": "Campaign lists are being built by hand in the meantime.",
+  "business_case": "The campaign covers about 3,000 target accounts.",
+  "desired_state": "Lifecycle field live before the campaign launch.",
+  "scope": "Same as the original request.",
+  "risks": "Campaign delay if not delivered.",
+  "teams_impacted": "Marketplace outbound",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [
+   "MOCK-102"
+  ],
+  "ticket_title": "Marketplace account lifecycle stages in Salesforce",
+  "pm_note_raw": "MOCK-102: Marketplace account lifecycle stages in Salesforce",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 86,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "scope"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-902"
+ },
+ {
+  "legacy_id": "LEG-9026",
+  "legacy_row": 27,
+  "submitted_at": "2026-05-22T09:26:12",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "ingrid.solberg@intake-mock.invalid",
+  "requester_name": "Ingrid Solberg",
+  "requester_name_raw": "Ingrid Solberg",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB",
+   "Mid-Market"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "Mid-Market + SMB EMEA",
+  "function_primary": "Billing",
+  "function_contributing": [],
+  "function_raw": "Billing",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Include the invoice number and amount in the direct debit failure email so customers can pay the right invoice by bank transfer.",
+  "current_state": "Customers reply asking which invoice failed, creating extra tickets for the billing team.",
+  "business_case": "About 300 tickets a month in EMEA ask which invoice to pay.",
+  "desired_state": "The failure email shows the invoice number, amount and payment instructions.",
+  "scope": "Email template change and merge fields from Zuora.",
+  "risks": "Template must be translated into four languages.",
+  "teams_impacted": "Billing, EMEA support",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Zuora"
+  ],
+  "ticket_keys": [
+   "MOCK-105"
+  ],
+  "ticket_title": "Invoice reference on direct debit failure emails",
+  "pm_note_raw": "MOCK-105: Invoice reference on direct debit failure emails",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9027",
+  "legacy_row": 28,
+  "submitted_at": "2026-05-28T11:34:29",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "declan.moreau@intake-mock.invalid",
+  "requester_name": "Declan Moreau",
+  "requester_name_raw": "Declan Moreau",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "reprioritization",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "SMB - EMEA",
+  "function_primary": "Qualification",
+  "function_contributing": [],
+  "function_raw": "Qualification",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Please bring forward the lead scoring threshold change for SMB inbound leads, so only scored leads reach SDRs before the spring campaign.",
+  "current_state": "SDRs receive every inbound lead, including students and job seekers.",
+  "business_case": "SDRs spend about 25% of their time on leads that never qualify.",
+  "desired_state": "Leads below the threshold go to a nurture queue.",
+  "scope": "Threshold setting and nurture queue.",
+  "risks": "Good leads could be held back if the threshold is too high.",
+  "teams_impacted": "EMEA SDR team, Marketing",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": "Done - threshold changed as an operational update",
+  "status": "delivered",
+  "is_archived": false,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "scope"
+  ],
+  "quality_flags": [
+   "OPERATIONAL"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9028",
+  "legacy_row": 29,
+  "submitted_at": "2026-06-02T17:02:01",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "rafael.quintero@intake-mock.invalid",
+  "requester_name": "Rafael Quintero",
+  "requester_name_raw": "Rafael Quintero",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market - NA",
+  "function_primary": "Sales Productivity",
+  "function_contributing": [],
+  "function_raw": "Sales Productivity",
+  "tmo_initiative_raw": "Forecast accuracy",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Automatically close opportunities that have had no activity for 120 days, after warning the owner, so the pipeline reflects real deals.",
+  "current_state": "Pipeline reviews start with reps cleaning up old opportunities by hand.",
+  "business_case": "Forecast accuracy; about 18% of open pipeline has no activity in 4 months.",
+  "desired_state": "Owner is warned at 90 days and the opportunity closes at 120 days with a standard reason.",
+  "scope": "In scope: scheduled job, warning email, closed reason value.",
+  "risks": "Long-cycle enterprise deals may need an exemption.",
+  "teams_impacted": "Sales ops, Sales leadership",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [],
+  "ticket_keys": [
+   "MOCK-106"
+  ],
+  "ticket_title": "Auto-close stale opportunities after 120 days",
+  "pm_note_raw": "MOCK-106: Auto-close stale opportunities after 120 days",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9029",
+  "legacy_row": 30,
+  "submitted_at": "2026-06-05T09:27:49",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "leila.haddad@intake-mock.invalid",
+  "requester_name": "Leila Haddad",
+  "requester_name_raw": "Leila Haddad",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "SMB NA",
+  "function_primary": "Qualification",
+  "function_contributing": [],
+  "function_raw": "Qualification",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Add the number of locations to the SMB qualification step we launched in spring, and use it to send multi-location leads to the mid-market team.",
+  "current_state": "Multi-location leads go to the small business queue and are reassigned later.",
+  "business_case": "Mid-market deals are worth about 4x a single-site deal.",
+  "desired_state": "Leads with 5 or more locations route to mid-market automatically.",
+  "scope": "Qualification field and routing rule in Salesforce.",
+  "risks": "Prospects may not know their exact count.",
+  "teams_impacted": "SMB SDRs, Mid-market AEs",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Salesforce"
+  ],
+  "ticket_keys": [
+   "MOCK-107"
+  ],
+  "ticket_title": "Add location count to SMB lead qualification",
+  "pm_note_raw": "MOCK-107: Add location count to SMB lead qualification",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9030",
+  "legacy_row": 31,
+  "submitted_at": "2026-06-05T10:38:21",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "mireille.duval@intake-mock.invalid",
+  "requester_name": "Mireille Duval",
+  "requester_name_raw": "Mireille Duval",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "SMB - EMEA",
+  "function_primary": "Onboarding",
+  "function_contributing": [],
+  "function_raw": "Onboarding",
+  "tmo_initiative_raw": "Activation",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "We need new EMEA customers to be given an onboarding specialist automatically when the opportunity closes, based on language skills and current workload.",
+  "current_state": "Assignments are done by hand once a week.",
+  "business_case": "Faster first contact for new customers.",
+  "desired_state": "Automatic assignment for every new EMEA customer.",
+  "scope": "Assignment logic for EMEA.",
+  "risks": "Language data on accounts is incomplete.",
+  "teams_impacted": "EMEA onboarding",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [
+   "MOCK-101"
+  ],
+  "ticket_title": "Auto-assign onboarding specialist on closed won (EMEA)",
+  "pm_note_raw": "MOCK-101: Auto-assign onboarding specialist on closed won (EMEA) - same request submitted by Elodie Marchetti",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 79,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "scope"
+  ],
+  "quality_flags": [
+   "DUPLICATE_NOTED"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": "DUP-901"
+ },
+ {
+  "legacy_id": "LEG-9031",
+  "legacy_row": 32,
+  "submitted_at": "2026-06-09T18:20:51",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "tobias.brennan@intake-mock.invalid",
+  "requester_name": "Tobias Brennan",
+  "requester_name_raw": "Tobias Brennan",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Mid-Market NA",
+  "function_primary": "Support",
+  "function_contributing": [],
+  "function_raw": "Support",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Add a product line field to the mid-market support ticket form introduced last year, so tickets can be reported by product.",
+  "current_state": "Agents tag product line in free text and reports miss about a third of tickets.",
+  "business_case": "Product teams need ticket volumes by product line for planning.",
+  "desired_state": "Required product line picklist on every mid-market ticket.",
+  "scope": "Ticket form, field, and reporting view in Zendesk.",
+  "risks": "Agents may default to the first value.",
+  "teams_impacted": "Mid-Market support, Product",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Zendesk"
+  ],
+  "ticket_keys": [
+   "MOCK-108"
+  ],
+  "ticket_title": "Add product line to mid-market support ticket form",
+  "pm_note_raw": "MOCK-108: Add product line to mid-market support ticket form",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9032",
+  "legacy_row": 33,
+  "submitted_at": "2026-06-22T10:24:51",
+  "submitted_fq": "FY27 Q1",
+  "requester_email": "freya.castellano@intake-mock.invalid",
+  "requester_name": "Freya Castellano",
+  "requester_name_raw": "Freya Castellano",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "All"
+  ],
+  "regions": [
+   "Global"
+  ],
+  "business_region_raw": "All BUs - global",
+  "function_primary": "Customer Success",
+  "function_contributing": [],
+  "function_raw": "Customer Success",
+  "tmo_initiative_raw": "Retention",
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Show a merchant health score on the Salesforce account, built from usage, support volume and payment history, so success managers can prioritise outreach.",
+  "current_state": "Success managers look at three tools and guess which merchants need attention.",
+  "business_case": "Churn reduction; a 1 point drop in churn is worth roughly $2M a year.",
+  "desired_state": "Score and its drivers visible on the account, refreshed weekly, synced to ChurnZero.",
+  "scope": "In scope: score field, weekly sync, account page component.",
+  "risks": "Score definition must be agreed with the data team first.",
+  "teams_impacted": "Yes - Customer success, Data",
+  "business_case_has_link": false,
+  "business_case_has_number": true,
+  "teams_informed": true,
+  "in_is_scope": true,
+  "systems_impacted": [
+   "Salesforce",
+   "HubSpot"
+  ],
+  "ticket_keys": [
+   "MOCK-109"
+  ],
+  "ticket_title": "Merchant health score on the account page",
+  "pm_note_raw": "MOCK-109: Merchant health score on the account page",
+  "status": "approved",
+  "is_archived": false,
+  "completeness_score": 100,
+  "missing_fields": [],
+  "thin_fields": [],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9033",
+  "legacy_row": 34,
+  "submitted_at": "2026-08-23T18:37:41",
+  "submitted_fq": "FY27 Q2",
+  "requester_email": "yuki.tanabe@intake-mock.invalid",
+  "requester_name": "Yuki Tanabe",
+  "requester_name_raw": "Yuki Tanabe",
+  "on_behalf_of": null,
+  "director_attested": false,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "APAC"
+  ],
+  "business_region_raw": "Mid-Market APAC",
+  "function_primary": "Onboarding",
+  "function_contributing": [],
+  "function_raw": "Onboarding",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Send new APAC mid-market customers a welcome email with their onboarding specialist's name and a booking link, in their local time zone.",
+  "current_state": "Welcome emails come from a no-reply address with US business hours.",
+  "business_case": "Better first impression",
+  "desired_state": "Personal welcome email within one business day.",
+  "scope": "Email template and send rule.",
+  "risks": null,
+  "teams_impacted": "APAC onboarding",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "in_triage",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [
+   "risks"
+  ],
+  "thin_fields": [
+   "business_case",
+   "scope"
+  ],
+  "quality_flags": [
+   "NOT_DIRECTOR"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9034",
+  "legacy_row": 35,
+  "submitted_at": "2026-10-23T09:48:02",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "avery.lindqvist@intake-mock.invalid",
+  "requester_name": "Avery Lindqvist",
+  "requester_name_raw": "avery",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "Lending"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Lending - NA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Ping the owning rep a week before a merchant's capital offer lapses, so nobody is surprised by a lapsed offer.",
+  "current_state": "Lapsed offers are only spotted in the monthly review.",
+  "business_case": null,
+  "desired_state": "Reminder task seven days ahead of the lapse date.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Lending team",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 43,
+  "missing_fields": [
+   "business_case",
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "current_state",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9035",
+  "legacy_row": 36,
+  "submitted_at": "2026-10-30T12:31:35",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "callum.ferreira@intake-mock.invalid",
+  "requester_name": "Callum Ferreira",
+  "requester_name_raw": "Callum Ferreira",
+  "on_behalf_of": null,
+  "director_attested": false,
+  "request_type": "new",
+  "business_units": [
+   "Enterprise"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "Enterprise - NA",
+  "function_primary": "Sales Engagement",
+  "function_contributing": [],
+  "function_raw": "Sales Engagement",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Add a call disposition picklist in the dialer so enterprise reps can log the outcome of each call with one click.",
+  "current_state": "Outcomes are typed into notes, if at all.",
+  "business_case": "Lets managers see connect rates by rep.",
+  "desired_state": "Disposition stored on the activity and reported weekly.",
+  "scope": "Picklist values and activity field.",
+  "risks": "Too many values slow reps down.",
+  "teams_impacted": "Enterprise sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "in_triage",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "scope",
+   "teams_impacted"
+  ],
+  "quality_flags": [
+   "NOT_DIRECTOR"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9036",
+  "legacy_row": 37,
+  "submitted_at": "2026-11-06T08:11:35",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "declan.moreau@intake-mock.invalid",
+  "requester_name": "Declan Moreau",
+  "requester_name_raw": "Declan Moreau",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Online"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "Online - EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Allow Online customers to upgrade their plan from the help centre without contacting support.",
+  "current_state": "Upgrade requests are emailed to support and forwarded to sales.",
+  "business_case": "Around 150 upgrade emails a month.",
+  "desired_state": "Self-service upgrade link that creates an opportunity for tracking.",
+  "scope": "Not sure yet",
+  "risks": null,
+  "teams_impacted": "Online support, Sales",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [
+   "risks"
+  ],
+  "thin_fields": [
+   "business_case",
+   "scope"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9037",
+  "legacy_row": 38,
+  "submitted_at": "2026-11-09T21:24:11",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "mateo.halvorsen@intake-mock.invalid",
+  "requester_name": "Mateo Halvorsen",
+  "requester_name_raw": "Mateo Halvorsen",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "scope_change",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "APAC"
+  ],
+  "business_region_raw": "SMB APAC",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "APAC SMB was skipped when the post-ticket CSAT survey went live; please switch it on for those groups too.",
+  "current_state": "Zero CSAT data for APAC SMB.",
+  "business_case": "Leads can't track APAC SMB quality.",
+  "desired_state": "Identical survey and dashboards to every other region.",
+  "scope": "Survey trigger for APAC groups in Zendesk.",
+  "risks": "Survey timing across time zones.",
+  "teams_impacted": "APAC support",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Zendesk"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 86,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "teams_impacted"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9038",
+  "legacy_row": 39,
+  "submitted_at": "2026-11-12T11:24:48",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "sana.kapoor@intake-mock.invalid",
+  "requester_name": "Sana Kapoor",
+  "requester_name_raw": "Sana Kapoor",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "SMB"
+  ],
+  "regions": [
+   "NA"
+  ],
+  "business_region_raw": "SMB - NA",
+  "function_primary": "Onboarding",
+  "function_contributing": [],
+  "function_raw": "Onboarding",
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Track go-live date per location for multi-site SMB customers, rather than one date per account.",
+  "current_state": "Only the first location's go-live date is recorded.",
+  "business_case": "Onboarding targets are measured per location.",
+  "desired_state": "Go-live date on each location record, rolled up to the account.",
+  "scope": "In scope: location field and roll-up report.",
+  "risks": "Existing accounts need a backfill.",
+  "teams_impacted": "SMB onboarding, Sales ops",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": true,
+  "systems_impacted": [],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "in_triage",
+  "is_archived": false,
+  "completeness_score": 93,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9039",
+  "legacy_row": 40,
+  "submitted_at": "2026-11-30T10:12:06",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "ingrid.solberg@intake-mock.invalid",
+  "requester_name": "Ingrid Solberg",
+  "requester_name_raw": "Ingrid Solberg",
+  "on_behalf_of": null,
+  "director_attested": null,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market"
+  ],
+  "regions": [
+   "EMEA"
+  ],
+  "business_region_raw": "Mid-Market EMEA",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Add a Trustpilot review invitation after a mid-market onboarding is marked complete.",
+  "current_state": "Review invitations are sent only after support tickets.",
+  "business_case": "More reviews from happy new customers.",
+  "desired_state": "Invitation sent 14 days after onboarding completes.",
+  "scope": null,
+  "risks": null,
+  "teams_impacted": "Marketing, Onboarding",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Other"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 57,
+  "missing_fields": [
+   "scope",
+   "risks"
+  ],
+  "thin_fields": [
+   "current_state",
+   "business_case"
+  ],
+  "quality_flags": [
+   "DIRECTOR_UNKNOWN"
+  ],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ },
+ {
+  "legacy_id": "LEG-9040",
+  "legacy_row": 41,
+  "submitted_at": "2026-12-03T23:21:04",
+  "submitted_fq": "FY27 Q3",
+  "requester_email": "priya.raman@intake-mock.invalid",
+  "requester_name": "Priya Raman",
+  "requester_name_raw": "Priya Raman",
+  "on_behalf_of": null,
+  "director_attested": true,
+  "request_type": "new",
+  "business_units": [
+   "Mid-Market",
+   "Online"
+  ],
+  "regions": [
+   "APAC"
+  ],
+  "business_region_raw": "Mid-Market + Online APAC",
+  "function_primary": null,
+  "function_contributing": [],
+  "function_raw": null,
+  "tmo_initiative_raw": null,
+  "timing": {
+   "raw": null,
+   "asap": false,
+   "needed_by": null,
+   "quarter_hint": null
+  },
+  "objective": "Post an alert to the operations chat channel when a large APAC order is stuck in fulfilment for more than two days.",
+  "current_state": "Stuck orders are found when the customer complains.",
+  "business_case": "Fewer escalations.",
+  "desired_state": "Alert with order details posted to the ops channel.",
+  "scope": "Not sure",
+  "risks": "Not sure",
+  "teams_impacted": "APAC operations",
+  "business_case_has_link": false,
+  "business_case_has_number": false,
+  "teams_informed": null,
+  "in_is_scope": null,
+  "systems_impacted": [
+   "Chat"
+  ],
+  "ticket_keys": [],
+  "ticket_title": null,
+  "pm_note_raw": null,
+  "status": "submitted",
+  "is_archived": false,
+  "completeness_score": 71,
+  "missing_fields": [],
+  "thin_fields": [
+   "current_state",
+   "business_case",
+   "scope",
+   "risks"
+  ],
+  "quality_flags": [],
+  "source": "mock_prototype",
+  "duplicate_group": null
+ }
+]
